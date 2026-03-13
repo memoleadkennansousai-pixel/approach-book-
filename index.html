@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>葬儀営業アプリ HYPER GOD</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- PWA設定 -->
+
+<link rel="manifest" href="manifest.json">
+
+</head>
+
+<body>
+
+<header>
+
+<button onclick="goBack()">←</button>
+
+<h1 id="title">葬儀営業</h1>
+
+<button onclick="goHome()">🏠</button>
+
+</header>
+
+<div id="screen"></div>
+
+<div id="viewer">
+
+<img id="image">
+
+<canvas id="draw"></canvas>
+
+<div class="tools">
+
+<button onclick="prev()">◀</button> <button onclick="next()">▶</button>
+
+<button onclick="toggleSort()">並び替え</button>
+
+<button onclick="setColor('red')">赤</button> <button onclick="setColor('blue')">青</button> <button onclick="setColor('black')">黒</button>
+
+<button onclick="clearDraw()">消す</button>
+
+<button onclick="closeViewer()">閉</button>
+
+</div>
+
+</div>
+
+<script src="data.js"></script>
+
+<script src="app.js"></script>
+
+<script src="viewer.js"></script>
+
+<script src="draw.js"></script>
+
+<!-- ServiceWorker登録 -->
+
+<script>
+if ("serviceWorker" in navigator) {
+navigator.serviceWorker.register("sw.js")
+}
+</script>
+
+</body>
+</html>
+
